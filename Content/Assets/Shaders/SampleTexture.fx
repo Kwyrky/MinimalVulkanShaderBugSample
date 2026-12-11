@@ -1,25 +1,23 @@
-// Minimal shader reproducing the MonoGame Vulkan (DesktopVK) sampler slot underflow bug:
-// In the #else (SM 6.0 / Vulkan) branch, Texture2D and SamplerState are declared without explicit
-// `: register(t0)` / `: register(s0)`. DXC assigns Binding 0 via `-auto-binding-space 1` without
-// applying `-fvk-t-shift 32 all` / `-fvk-s-shift 32 all`, and VulkanShaderProfile subtracts 32 ->
-// (byte)(-32) = 0xE0 (224), causing IndexOutOfRangeException in TextureCollection.set_Item at runtime.
+// Fix for MonoGame Vulkan (DesktopVK) sampler slot underflow bug:
+// In the #else (SM 6.0 / Vulkan) branch, Texture2D and SamplerState must declare explicit
+// `: register(tN)` / `: register(sN)` so DXC's `-fvk-t-shift 32 all` / `-fvk-s-shift 32 all`
+// shifts them to Binding 32+ and VulkanShaderProfile's `BindingSlot - 32` produces 0+ instead of 224 (0xE0).
 #if OPENGL
     #define SV_POSITION POSITION
     #define VS_SHADERMODEL vs_3_0
     #define PS_SHADERMODEL ps_3_0
     #define TARGET0 COLOR0
-    #define DECLARE_SAMPLER(name) sampler2D name##Sampler = sampler_state { Texture = <name>; MinFilter = Point; MagFilter = Point; AddressU = Clamp; AddressV = Clamp; };
+    #define DECLARE_TEXTURE(name, slot) Texture2D name; sampler2D name##Sampler = sampler_state { Texture = <name>; MinFilter = Point; MagFilter = Point; AddressU = Clamp; AddressV = Clamp; }
     #define SAMPLE(name, uv) tex2D(name##Sampler, uv)
 #else
     #define VS_SHADERMODEL vs_6_0
     #define PS_SHADERMODEL ps_6_0
     #define TARGET0 SV_TARGET0
-    #define DECLARE_SAMPLER(name) SamplerState name##Sampler;
+    #define DECLARE_TEXTURE(name, slot) Texture2D name : register(t##slot); SamplerState name##Sampler : register(s##slot)
     #define SAMPLE(name, uv) name.SampleLevel(name##Sampler, uv, 0)
 #endif
 
-Texture2D ColorMap;
-DECLARE_SAMPLER(ColorMap)
+DECLARE_TEXTURE(ColorMap, 0);
 
 struct VSInput
 {
