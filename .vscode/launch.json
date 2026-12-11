@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MinimalVulkanShaderBugSample (DesktopGL)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopGL/MinimalVulkanShaderBugSample.DesktopGL.csproj",
+            "preLaunchTask": "Build: DesktopGL"
+        }
+        ,
+        {
+            "name": "MinimalVulkanShaderBugSample (DesktopGL4)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopGL4/MinimalVulkanShaderBugSample.DesktopGL4.csproj",
+            "preLaunchTask": "Build: DesktopGL4"
+        }
+        ,
+        {
+            "name": "MinimalVulkanShaderBugSample (DesktopVK)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopVK/MinimalVulkanShaderBugSample.DesktopVK.csproj",
+            "preLaunchTask": "Build: DesktopVK"
+        }
+    ]
+}

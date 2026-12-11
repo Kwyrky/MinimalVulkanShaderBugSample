@@ -1,0 +1,25 @@
+bin/
+obj/
+.vs/
+Content/wine-prefix.local
+
+# HDR environment maps too large for GitHub
+Content/Assets/Textures/*_8k.hdr
+Content/Assets/Textures/*_16k.hdr
+
+# Prefilter cache written next to the HDRs on first load (regenerated automatically)
+Content/Assets/Textures/*.hdr.ibl
+Content/Assets/Textures/*.hdr.ibl.tmp
+
+# Only reference project (not actually needed in the repo)
+EngineMGNEW/
+
+# Only reference project (not actually needed in the repo)
+PuzzleGrid001/
+
+# SPONZA is a large asset, so we don't include it in the repo
+SPONZA/
+Content/Assets/Sponza/
+
+# Debug output and generated images
+/debug/
